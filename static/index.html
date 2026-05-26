@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>团队知识分享记录</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>🧠 团队知识分享</h1>
+    <span class="sub">记录每一次有价值的分享</span>
+  </div>
+  <nav class="nav">
+    <a href="#" data-view="list" class="active">列表</a>
+    <a href="#" data-view="stats">统计</a>
+    <a href="#" data-view="new">新建</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section id="view-list" class="view active">
+    <div class="toolbar">
+      <div class="search-row">
+        <input id="searchInput" type="text" placeholder="搜索主题或内容摘要..." autocomplete="off" />
+        <select id="presenterFilter">
+          <option value="">全部分享人</option>
+        </select>
+        <button id="btnNew" class="primary">+ 新建分享</button>
+      </div>
+      <div id="tagList" class="tag-filter"></div>
+    </div>
+    <div id="shareList" class="list"></div>
+    <div id="emptyState" class="empty" hidden>
+      <p>暂无记录，点击「新建分享」开始吧。</p>
+    </div>
+  </section>
+
+  <section id="view-stats" class="view">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">分享次数</div>
+        <div id="statTotal" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">标签数</div>
+        <div id="statTags" class="stat-value">0</div>
+      </div>
+    </div>
+    <div class="stats-card">
+      <h3>🏆 分享次数最多 Top 3</h3>
+      <ol id="topList" class="top-list"></ol>
+    </div>
+  </section>
+
+  <section id="view-new" class="view">
+    <div class="form-card">
+      <h2 id="formTitle">新建分享</h2>
+      <form id="shareForm">
+        <input type="hidden" id="fId" />
+        <label>主题 <span class="req">*</span>
+          <input type="text" id="fTopic" required maxlength="200" />
+        </label>
+        <label>分享人 <span class="req">*</span>
+          <input type="text" id="fPresenter" required maxlength="64" list="presenterList" autocomplete="off" />
+          <datalist id="presenterList"></datalist>
+        </label>
+        <label>日期 <span class="req">*</span>
+          <input type="date" id="fDate" required />
+        </label>
+        <label>内容摘要 <span class="req">*</span>
+          <textarea id="fSummary" rows="6" required maxlength="5000"></textarea>
+        </label>
+        <label>资料链接（可选）
+          <input type="url" id="fResource" placeholder="https://..." />
+        </label>
+        <label>标签（多个用逗号或回车分隔）
+          <input type="text" id="fTagsInput" placeholder="例如：架构, Go, 性能" autocomplete="off" />
+          <div id="fTagChips" class="tag-chips"></div>
+        </label>
+        <div class="actions">
+          <button type="button" id="btnCancel" class="ghost">取消</button>
+          <button type="submit" class="primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
